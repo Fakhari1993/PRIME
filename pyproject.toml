@@ -5,7 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "PRIME"
 version = "1.0.0"
-description = "Sequential Preservation-Aware Ripple Editing for disaster-related social media classification"
+description = "Preservation-Aware Sequential Model Editing for Social Media
+Post Classification in Disaster Decision Support"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
