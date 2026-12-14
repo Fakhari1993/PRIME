@@ -1,10 +1,10 @@
 # Results
 
-All results use **Qwen2.5-3B-Instruct** with the domain-specific one-shot prompt as the starting point ("Before") and the model after SPARE editing ("After").
+All results use **Qwen2.5-3B-Instruct** with the domain-specific one-shot prompt as the starting point ("Before") and the model after PRIME editing ("After").
 
 ## Overview
 
-![SPARE overview](figs/Overall.png)
+![PRIME overview](figs/Overall.png)
 
 ## Classification performance before and after editing
 
