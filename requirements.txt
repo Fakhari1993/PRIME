@@ -1,4 +1,4 @@
-# SPARE: Python dependencies for running the notebooks on LUMI (CSC).
+# PRIME: Python dependencies for running the notebooks on LUMI (CSC).
 #
 # LUMI GPU nodes use AMD MI250X GPUs, so PyTorch must be a ROCm build.
 # Do not pip install torch from this file. Use CSC's PyTorch module, which
@@ -7,12 +7,12 @@
 #   module purge
 #   module use /appl/local/csc/modulefiles
 #   module load pytorch
-#   python -m venv --system-site-packages venv-spare
-#   source venv-spare/bin/activate
+#   python -m venv --system-site-packages venv-PRIME
+#   source venv-PRIME/bin/activate
 #   pip install -r requirements.txt
 #
 # In a batch job, load the same module and activate the same venv, then run:
-#   python -m spare run --dataset HumAID --out-dir runs
+#   python -m PRIME run --dataset HumAID --out-dir runs
 # scripts/lumi_job.sh does all of this as a SLURM job.
 #
 # The code checks torch.cuda.is_available(); on ROCm builds of PyTorch this
