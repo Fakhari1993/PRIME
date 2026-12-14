@@ -1,8 +1,8 @@
-# SPARE
+# PRIME
 
 **Sequential Preservation-Aware Ripple Editing for disaster-related social media classification.**
 
-SPARE corrects the classification errors of a large language model on disaster-related social media posts while preserving the predictions that were already correct. Misclassified posts are grouped into class-specific **Ripple groups**, and correctly classified posts form one global **Protect memory**. The neurons behind each group's errors are located with **FiNE**. A MEND/HiEdit-style low-level editor then edits the groups one after another, constrained by a KL preservation loss and **A-GEM** gradient projection.
+PRIME corrects the classification errors of a large language model on disaster-related social media posts while preserving the predictions that were already correct. Misclassified posts are grouped into class-specific **Ripple groups**, and correctly classified posts form one global **Protect memory**. The neurons behind each group's errors are located with **FiNE**. A MEND/HiEdit-style low-level editor then edits the groups one after another, constrained by a KL preservation loss and **A-GEM** gradient projection.
 
 The experiments use **Qwen2.5-3B-Instruct** on **HumAID**, **CrisisNLP** and **CrisisLexT26**.
 
