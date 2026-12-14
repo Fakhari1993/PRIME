@@ -7,12 +7,12 @@ PRIME corrects the classification errors of a large language model on disaster-r
 
 The experiments use **Qwen2.5-3B-Instruct** on **HumAID**, **CrisisNLP** and **CrisisLexT26**.
 
-![SPARE overview](figs/Overall.png)
+![PRIME overview](figs/Overall.png)
 
 ## Repository structure
 
 ```text
-spare/                  Python package (the code used for the paper, as reusable modules)
+PRIME/                  Python package (the code used for the paper, as reusable modules)
 ├── config.py           hyperparameters (Table 4 of the paper)
 ├── data.py             dataset loaders, train/test splits, evaluation sampling
 ├── prompting.py        one-shot domain prompt, output parsing, label scoring
@@ -24,7 +24,7 @@ spare/                  Python package (the code used for the paper, as reusable
 ├── evaluation.py       stage 5: classification and knowledge-editing metrics
 ├── linguistic.py       accuracy per linguistic subgroup
 ├── plots.py            bar charts, confusion matrices, linguistic heatmap
-└── cli.py              command-line interface (python -m spare)
+└── cli.py              command-line interface (python -m PRIME)
 scripts/lumi_job.sh     SLURM job for LUMI (CSC)
 tests/                  fast offline tests
 HUMAID/, CrisisNLP/, CrisisLexT26/   original experiment notebooks
@@ -54,14 +54,14 @@ HumAID and CrisisLexT26 are downloaded from the Hugging Face Hub (`QCRI/HUMAID-a
 Run all five stages for one dataset:
 
 ```bash
-python -m spare run --dataset HumAID --out-dir runs
+python -m PRIME run --dataset HumAID --out-dir runs
 ```
 
 The stages are `baseline`, `groups`, `localize`, `edit` and `evaluate`. Each one writes CSV files that the next one reads, so you can run them separately:
 
 ```bash
-python -m spare run --dataset CrisisNLP --stages baseline,groups,localize
-python -m spare run --dataset CrisisNLP --stages edit,evaluate
+python -m PRIME run --dataset CrisisNLP --stages baseline,groups,localize
+python -m PRIME run --dataset CrisisNLP --stages edit,evaluate
 ```
 
 The edited weights exist only in memory, so `evaluate` runs in the same call as `edit`. If you want to evaluate in a later job instead, add `--save-edited-model` to `edit` (about 6 GB on disk). Editor training saves a checkpoint after every pass and resumes from it automatically.
@@ -69,18 +69,18 @@ The edited weights exist only in memory, so `evaluate` runs in the same call as 
 Ablations reuse stages 1–3 and write into their own subfolder (`no_kl`, `no_agem`, `no_kl_no_agem`):
 
 ```bash
-python -m spare run --dataset HumAID --stages edit,evaluate --no-kl
-python -m spare run --dataset HumAID --stages edit,evaluate --no-agem
-python -m spare run --dataset HumAID --stages edit,evaluate --no-kl --no-agem
+python -m PRIME run --dataset HumAID --stages edit,evaluate --no-kl
+python -m PRIME run --dataset HumAID --stages edit,evaluate --no-agem
+python -m PRIME run --dataset HumAID --stages edit,evaluate --no-kl --no-agem
 ```
 
 Draw the figures once the runs are finished:
 
 ```bash
-python -m spare plot --runs HumAID=runs/HumAID_500_run CrisisNLP=runs/CrisisNLP_500_run CrisisLexT26=runs/CrisisLexT26_500_run --out figs_out
+python -m PRIME plot --runs HumAID=runs/HumAID_500_run CrisisNLP=runs/CrisisNLP_500_run CrisisLexT26=runs/CrisisLexT26_500_run --out figs_out
 ```
 
-Run `python -m spare run --help` for all options (number of samples, training passes, seed, skipping the slower probes).
+Run `python -m PRIME run --help` for all options (number of samples, training passes, seed, skipping the slower probes).
 
 ## Outputs
 
@@ -120,7 +120,7 @@ pytest tests
 
 ## Results
 
-All results use Qwen2.5-3B-Instruct with the one-shot domain prompt. "Before" is the original model and "After" is the model after SPARE editing. The complete tables are in [`RESULTS.md`](RESULTS.md).
+All results use Qwen2.5-3B-Instruct with the one-shot domain prompt. "Before" is the original model and "After" is the model after PRIME editing. The complete tables are in [`RESULTS.md`](RESULTS.md).
 
 ### Classification performance
 
